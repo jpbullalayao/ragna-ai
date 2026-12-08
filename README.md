@@ -254,7 +254,7 @@ npx skills add jpbullalayao/ragna-ai --skill trim-comments
 
 ### `/ragna-react`
 
-House style for React code, applied automatically whenever React components, hooks, or `.tsx`/`.jsx` files are written, edited, or reviewed. Arrow-function components, props typed with a named `<ComponentName>Props` interface, `useEffect` banned unless it genuinely syncs with something outside React, and minimal `useMemo`/`useCallback`/`useRef`.
+House style for React code, applied automatically whenever React components, hooks, or `.tsx`/`.jsx` files are written, edited, or reviewed. Arrow-function components, props typed with a named `<ComponentName>Props` interface, boolean props prefixed with `is`/`has`/`should` (e.g. `isVisible`, not `visible`), `useEffect` banned unless it genuinely syncs with something outside React, and minimal `useMemo`/`useCallback`/`useRef`.
 
 ```bash
 npx skills add jpbullalayao/ragna-ai --skill ragna-react

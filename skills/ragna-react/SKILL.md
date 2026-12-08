@@ -2,7 +2,8 @@
 name: ragna-react
 description: >-
   House style for writing React code: arrow-function components, props typed
-  with a named `<Component>Props` interface, no `useEffect` unless it is
+  with a named `<Component>Props` interface, boolean props prefixed with
+  `is`/`has`/`should`, no `useEffect` unless it is
   genuinely required, and minimal use of other hooks. Use automatically whenever you are about
   to write, edit, refactor, or review React code — components, hooks, or any
   .tsx/.jsx file — even when the user does not mention React or this skill.
@@ -30,6 +31,17 @@ The style to follow whenever React code is written or changed. Apply it to every
   ```
 
   When a component forwards native element props, extend them in the interface: `interface FileIconProps extends ComponentProps<"svg"> { ... }`.
+- Prefix boolean props with a word that reads as a yes/no question: `is`, `has`, `should`, `can`, or `was`. Write `isVisible`, `hasError`, `shouldAutoFocus`, `canEdit`, not `visible`, `error`, `autoFocus`, `editable`. The prefix makes it obvious at the call site that the prop is a boolean and not a value or a callback.
+
+  ```tsx
+  interface ToastProps {
+    message: string;
+    isVisible: boolean;
+    hasCloseButton?: boolean;
+  }
+  ```
+
+  The exception is a prop forwarded to a native element or third-party component that defines its own name, such as `disabled`, `checked`, or `open`; keep that name so it passes through unchanged.
 - Keep one concern per component. Split a component when it has distinct pieces of state or data loading, not merely because it is long.
 
 ## Hooks
@@ -66,5 +78,6 @@ Re-read every component and hook you changed and confirm:
 
 1. Components and helpers use arrow syntax.
 2. Every component's props use a named `<ComponentName>Props` interface.
-3. No `useEffect` remains unless it meets the bar above.
-4. No `useMemo`, `useCallback`, or `useRef` remains without a concrete need.
+3. Every boolean prop you defined starts with `is`, `has`, `should`, `can`, or `was`.
+4. No `useEffect` remains unless it meets the bar above.
+5. No `useMemo`, `useCallback`, or `useRef` remains without a concrete need.
