@@ -1,14 +1,9 @@
 ---
 name: ragna-react
 description: >-
-  Personal style for writing React code: arrow-function components, props typed
-  with a named `<Component>Props` interface, boolean props prefixed with
-  `is`/`has`/`should`, and no `useEffect`, `useCallback`, `useMemo`,
-  `useLayoutEffect`, or `useRef`.
+  Personal style for writing React code: arrow-function components.
   Use automatically whenever you are about to write, edit, refactor, or
-  review React code — components, hooks, or any .tsx/.jsx file — even when
-  the user does not mention React or this skill. Also use when the user
-  types /ragna-react.
+  review React code — components, hooks, or any .tsx/.jsx file.
 ---
 
 # Ragna React
