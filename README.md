@@ -252,6 +252,16 @@ npx skills add jpbullalayao/ragna-ai --skill trim-comments
 
 
 
+### `/ragna-react`
+
+Personal style for React code, applied automatically whenever React components, hooks, or `.tsx`/`.jsx` files are written, edited, or reviewed.
+
+```bash
+npx skills add jpbullalayao/ragna-ai --skill ragna-react
+```
+
+
+
 ## Install all at once
 
 ```bash
